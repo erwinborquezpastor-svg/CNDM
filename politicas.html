@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Políticas Misioneras - ACyM Chile</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        acym: {
+                            blue: '#1e3a8a',      // Azul institucional profundo
+                            lightBlue: '#3b82f6', // Azul brillante
+                            gold: '#d97706',      // Dorado/Ámbar de la cruz/globo
+                            goldLight: '#fef3c7', // Fondo suave dorado
+                            slate: '#0f172a',     // Texto oscuro
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animaciones suaves y utilidades personalizadas */
+        .infographic-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .infographic-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(30, 58, 138, 0.15);
+        }
+        .step-connector::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -1.5rem;
+            width: 1.5rem;
+            height: 2px;
+            background-color: #cbd5e1;
+            z-index: 0;
+        }
+        @media (max-width: 768px) {
+            .step-connector::after {
+                display: none;
+            }
+        }
+        /* Ocultar barra de scroll horizontal en tabs móviles */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-acym-blue selection:text-white">
+
+    <!-- BARRA DE NAVEGACIÓN / ANCLAJE RÁPIDO -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <!-- Emblema ACyM Estilizado (SVG) -->
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-acym-blue to-blue-900 flex items-center justify-center text-white shadow-md">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" class="text-amber-400 opacity-60"/>
+                            <path d="M12 4v16M7 9h10" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-slate-900 text-sm sm:text-base block leading-tight">DNM · ACyM Chile</span>
+                        <span class="text-xs text-slate-500 font-medium">Políticas Misioneras</span>
+                    </div>
+                </div>
+                
+                <!-- Links de navegación rápida -->
+                <div class="hidden md:flex items-center space-x-1 text-xs font-semibold text-slate-600">
+                    <a href="#fundamentos" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-acym-blue transition">1. Fundamentos</a>
+                    <a href="#actores" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-acym-blue transition">2. Actores y Tipos</a>
+                    <a href="#requisitos" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-acym-blue transition">3. Requisitos</a>
+                    <a href="#ciclo" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-acym-blue transition">4. Ciclo de Vida</a>
+                    <a href="#finanzas" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-acym-blue transition">5. Finanzas y Cierre</a>
+                </div>
+
+                <!-- Botón Imprimir / Guardar PDF -->
+                <button onclick="window.print()" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Imprimir</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO HEADER / PORTADA DE LA INFOGRAFÍA -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-acym-blue to-blue-900 text-white py-16 sm:py-24">
+        <!-- Patrón decorativo de fondo -->
+        <div class="absolute inset-0 opacity-10">
+            <svg class="h-full w-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid-pattern)" />
+            </svg>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-bold tracking-wider uppercase">
+                        <i data-lucide="globe" class="w-4 h-4"></i>
+                        Departamento Nacional de Misiones · ACyM Chile
+                    </div>
+                    <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                        Políticas Misioneras y Fundamentos para Proyectos
+                    </h1>
+                    <p class="text-blue-100 text-base sm:text-lg max-w-2xl leading-relaxed font-light">
+                        Guía normativa, bíblica y operativa para fortalecer el involucramiento de la Iglesia Local en el cumplimiento de la Gran Comisión hacia los pueblos menos alcanzados.
+                    </p>
+                    
+                    <!-- Datos clave en badges -->
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-2.5 flex items-center gap-2.5">
+                            <i data-lucide="book-open" class="w-5 h-5 text-amber-400"></i>
+                            <div>
+                                <div class="text-xs text-blue-200">Base Bíblica</div>
+                                <div class="text-sm font-bold">Mt. 28:18-20 · Hch. 1:8</div>
+                            </div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-2.5 flex items-center gap-2.5">
+                            <i data-lucide="users" class="w-5 h-5 text-amber-400"></i>
+                            <div>
+                                <div class="text-xs text-blue-200">Construcción</div>
+                                <div class="text-sm font-bold">Mesa Ampliada 2015-2016</div>
+                            </div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-2.5 flex items-center gap-2.5">
+                            <i data-lucide="compass" class="w-5 h-5 text-amber-400"></i>
+                            <div>
+                                <div class="text-xs text-blue-200">Marco Estratégico</div>
+                                <div class="text-sm font-bold">Plan Desarrollo 2013-2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ilustración conceptual / Emblema Cuádruple -->
+                <div class="lg:col-span-4 flex justify-center">
+                    <div class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 p-6 flex flex-col items-center justify-center text-center shadow-2xl">
+                        <!-- Símbolos de la Alianza (Cruz, Copa, Lavacro, Corona) -->
+                        <div class="grid grid-cols-2 gap-4 w-full h-full">
+                            <div class="bg-blue-950/60 rounded-2xl p-3 flex flex-col items-center justify-center border border-white/10">
+                                <i data-lucide="cross" class="w-8 h-8 text-amber-400 mb-1"></i>
+                                <span class="text-xs font-bold text-white">Cristo Salvador</span>
+                            </div>
+                            <div class="bg-blue-950/60 rounded-2xl p-3 flex flex-col items-center justify-center border border-white/10">
+                                <i data-lucide="droplets" class="w-8 h-8 text-sky-400 mb-1"></i>
+                                <span class="text-xs font-bold text-white">Santificador</span>
+                            </div>
+                            <div class="bg-blue-950/60 rounded-2xl p-3 flex flex-col items-center justify-center border border-white/10">
+                                <i data-lucide="heart-pulse" class="w-8 h-8 text-emerald-400 mb-1"></i>
+                                <span class="text-xs font-bold text-white">Sanador</span>
+                            </div>
+                            <div class="bg-blue-950/60 rounded-2xl p-3 flex flex-col items-center justify-center border border-white/10">
+                                <i data-lucide="crown" class="w-8 h-8 text-amber-300 mb-1"></i>
+                                <span class="text-xs font-bold text-white">Rey que Viene</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL DE LA INFOGRAFÍA -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
+
+        <!-- =================================================================== -->
+        <!-- SECCIÓN 1: FUNDAMENTOS TEOLÓGICOS E HISTÓRICOS                      -->
+        <!-- =================================================================== -->
+        <section id="fundamentos" class="scroll-mt-20">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="w-10 h-10 rounded-xl bg-acym-blue text-white font-display font-extrabold flex items-center justify-center text-lg shadow-sm">01</span>
+                <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Fundamentos Bíblicos e Históricos</h2>
+                    <p class="text-sm text-slate-500">El propósito eterno de Dios y el legado aliancista que sustentan la misión</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Tarjeta 1: El Llamamiento Eterno -->
+                <div class="infographic-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-blue-50 text-acym-blue flex items-center justify-center mb-4">
+                            <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Cristo, Centro y Señor de la Misión</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            La misión nace en el corazón de Dios. Como injertados en la promesa dada a Abraham (Gál. 3:6-9), somos llamados a anunciar las virtudes de Aquel a quien toda potestad le fue dada en el cielo y en la tierra.
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-3.5 border-l-4 border-acym-blue">
+                        <p class="text-xs italic text-slate-700">"Las misiones existen porque la adoración existe. La adoración es absoluta, no así las misiones..."</p>
+                        <span class="text-[11px] font-bold text-acym-blue block mt-1">— John Piper (2002)</span>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: Legado de A.B. Simpson -->
+                <div class="infographic-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 text-acym-gold flex items-center justify-center mb-4">
+                            <i data-lucide="flame" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-2">El Espíritu Aliancista (1887)</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            El Pr. Alberto Benjamín Simpson impulsó una doble dinámica inseparable: promover una <strong>vida espiritual más profunda</strong> en casa para inspirar un esfuerzo apasionado por los campos más abandonados del mundo.
+                        </p>
+                    </div>
+                    <div class="bg-amber-50/70 rounded-xl p-3.5 border-l-4 border-acym-gold">
+                        <p class="text-xs italic text-slate-700">"Que el trabajo sea tan completamente de Cristo, y Cristo solo, que no dependa de agencia humana."</p>
+                        <span class="text-[11px] font-bold text-acym-gold block mt-1">— A.B. Simpson (1893)</span>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: Foco Exclusivo del DNM -->
+                <div class="infographic-card bg-gradient-to-br from-slate-900 to-acym-blue text-white rounded-2xl p-6 shadow-md flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-white/10 text-amber-400 flex items-center justify-center mb-4">
+                            <i data-lucide="target" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg mb-2">Foco Exclusivo: Pueblos No Alcanzados</h3>
+                        <p class="text-sm text-blue-100 leading-relaxed mb-4">
+                            El DNM financia <strong>exclusivamente</strong> iniciativas que conduzcan al conocimiento de Cristo a grupos, comunidades o pueblos transculturales menos evangelizados (dentro o fuera de Chile).
+                        </p>
+                    </div>
+                    <div class="bg-white/10 rounded-xl p-3.5 border border-white/15">
+                        <div class="flex items-start gap-2">
+                            <i data-lucide="alert-circle" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                            <p class="text-xs text-blue-100">
+                                <strong>No financia:</strong> actividades evangelísticas locales tradicionales, educativas u operativas sin enfoque transcultural aprobado.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- SECCIÓN 2: ACTORES CLAVE Y MODALIDADES DE ENVÍO                     -->
+        <!-- =================================================================== -->
+        <section id="actores" class="scroll-mt-20">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="w-10 h-10 rounded-xl bg-acym-blue text-white font-display font-extrabold flex items-center justify-center text-lg shadow-sm">02</span>
+                <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Ecosistema Misionero y Modalidades</h2>
+                    <p class="text-sm text-slate-500">Articulación entre la Iglesia Local, el DNM y los tipos de obreros enviados</p>
+                </div>
+            </div>
+
+            <!-- Triada de Actores -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-8">
+                <h3 class="font-display font-bold text-lg text-slate-900 mb-6 flex items-center gap-2">
+                    <i data-lucide="network" class="w-5 h-5 text-acym-blue"></i>
+                    Sinergia de Actores en el Envío (Anexos 1, 4 y 5)
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Iglesia Local -->
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-lg bg-blue-100 text-acym-blue flex items-center justify-center">
+                                <i data-lucide="church" class="w-5 h-5"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900">1. Iglesia Local (Enviadora)</h4>
+                        </div>
+                        <ul class="space-y-2 text-xs text-slate-600">
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Cuna donde nace y se proyecta el envío misionero.</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>El Pastor actúa como motivador, mentor y capacitador.</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Supervisa directamente la ejecución (mínimo 2 encargados de seguimiento) y provee cuidado integral y financiero.</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- DNM y Junta Ejecutiva -->
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-lg bg-amber-100 text-acym-gold flex items-center justify-center">
+                                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900">2. DNM y Junta Ejecutiva</h4>
+                        </div>
+                        <ul class="space-y-2 text-xs text-slate-600">
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Facilitador y colaborador técnico/financiero (Promesa de Fe).</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Provee logística transcultural y gestiona Alianzas Estratégicas (AWF, CLA, interdenominacionales).</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Evalúa, fiscaliza recursos y coordina el cuidado pastoral y reinserción.</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Comité de Distrito -->
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900">3. Comité de Distrito</h4>
+                        </div>
+                        <ul class="space-y-2 text-xs text-slate-600">
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Corrobora la vida espiritual, fruto y llamado del candidato.</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Emite carta de recomendación oficial para la postulación.</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Se mantiene informado desde el inicio hasta el cierre del proyecto.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparativa: Misionero Tradicional vs Bi-Ocupacional -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Tradicional -->
+                <div class="infographic-card bg-white rounded-2xl p-6 border-2 border-blue-100 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full bg-blue-100 text-acym-blue text-xs font-bold uppercase">Modalidad I</span>
+                        <i data-lucide="user-check" class="w-6 h-6 text-acym-blue"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Misionero Tradicional (Tiempo Completo)</h3>
+                    <p class="text-sm text-slate-600 mb-4">
+                        Obreros o familias que dedican la <strong>totalidad de su tiempo</strong> exclusivamente a la obra misionera, sin ejercer un oficio o profesión como medio de sustento.
+                    </p>
+                    <div class="space-y-2 bg-blue-50/50 rounded-xl p-4 text-xs text-slate-700">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="wallet" class="w-4 h-4 text-acym-blue"></i>
+                            <span><strong>Sustento:</strong> Respaldado económicamente de forma completa por la Iglesia enviadora y/o el DNM.</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="clock" class="w-4 h-4 text-acym-blue"></i>
+                            <span><strong>Exclusividad:</strong> Dedicación 100% al proyecto (salvo autorización excepcional del DNM/JE).</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bi-Ocupacional -->
+                <div class="infographic-card bg-white rounded-2xl p-6 border-2 border-amber-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full bg-amber-100 text-acym-gold text-xs font-bold uppercase">Modalidad II · Anexo 2</span>
+                        <i data-lucide="briefcase" class="w-6 h-6 text-acym-gold"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Misionero Bi-Ocupacional</h3>
+                    <p class="text-sm text-slate-600 mb-4">
+                        Discípulos con doble ocupación: su compromiso con el Reino de Dios y una <strong>profesión u oficio</strong> que les abre puertas en <em>Países de Acceso Creativo (PAC)</em> (Ventana 10/40, Norte de África, Medio Oriente y Asia).
+                    </p>
+                    <div class="space-y-2 bg-amber-50/60 rounded-xl p-4 text-xs text-slate-700">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="wallet" class="w-4 h-4 text-acym-gold"></i>
+                            <span><strong>Sustento:</strong> Total o parcial proviene del ejercicio de su profesión u oficio en el campo.</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="key" class="w-4 h-4 text-acym-gold"></i>
+                            <span><strong>Estrategia:</strong> Su lugar de trabajo es su campo de misión, logrando inserción donde el envío tradicional está prohibido.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- SECCIÓN 3: REQUISITOS DE POSTULACIÓN (INTERACTIVO POR PESTAÑAS)     -->
+        <!-- =================================================================== -->
+        <section id="requisitos" class="scroll-mt-20">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-acym-blue text-white font-display font-extrabold flex items-center justify-center text-lg shadow-sm">03</span>
+                    <div>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Requisitos de Postulación</h2>
+                        <p class="text-sm text-slate-500">Estándares exigidos al candidato, a la iglesia y al documento del proyecto</p>
+                    </div>
+                </div>
+
+                <!-- Botones de Tabs -->
+                <div class="flex bg-slate-200/70 p-1 rounded-xl overflow-x-auto no-scrollbar">
+                    <button onclick="switchReqTab('candidato')" id="tab-candidato" class="req-tab active px-4 py-2 rounded-lg text-xs font-bold bg-white text-acym-blue shadow-sm transition whitespace-nowrap">
+                        Del Candidato (2.1)
+                    </button>
+                    <button onclick="switchReqTab('iglesia')" id="tab-iglesia" class="req-tab px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition whitespace-nowrap">
+                        De la Iglesia (2.2)
+                    </button>
+                    <button onclick="switchReqTab('proyecto')" id="tab-proyecto" class="req-tab px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition whitespace-nowrap">
+                        Del Proyecto (2.3)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel 1: Candidato -->
+            <div id="panel-candidato" class="req-panel bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Item -->
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="w-9 h-9 rounded-lg bg-blue-100 text-acym-blue flex items-center justify-center mb-3">
+                            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-sm text-slate-900 mb-1">Formación Teológica</h4>
+                        <p class="text-xs text-slate-600">Título o certificado de estudios teológicos en un Seminario ACyM Chile o institución validada.</p>
+                    </div>
+                    <!-- Item -->
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="w-9 h-9 rounded-lg bg-blue-100 text-acym-blue flex items-center justify-center mb-3">
+                            <i data-lucide="award" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-sm text-slate-900 mb-1">Trayectoria (4 Años)</h4>
+                        <p class="text-xs text-slate-600">Mínimo 4 años de membresía en iglesia ACyM local y 4 años de ministerio local probado e íntegro.</p>
+                    </div>
+                    <!-- Item -->
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="w-9 h-9 rounded-lg bg-blue-100 text-acym-blue flex items-center justify-center mb-3">
+                            <i data-lucide="heart" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-sm text-slate-900 mb-1">Matrimonio y Familia</h4>
+                        <p class="text-xs text-slate-600">Ambos cónyuges deben calificar. Mínimo 4 años de casados (2 años en Anexo 5) y mentoreo pastoral. Con 2+ hijos dependientes solo en casos especiales.</p>
+                    </div>
+                    <!-- Item -->
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="w-9 h-9 rounded-lg bg-blue-100 text-acym-blue flex items-center justify-center mb-3">
+                            <i data-lucide="languages" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-sm text-slate-900 mb-1">Idioma Inglés Certificado</h4>
+                        <p class="text-xs text-slate-600">Nivel básico, medio o avanzado certificado según destino. Si hay otro idioma nativo, se aprende desde un inglés avanzado.</p>
+                    </div>
+                    <!-- Item -->
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="w-9 h-9 rounded-lg bg-amber-100 text-acym-gold flex items-center justify-center mb-3">
+                            <i data-lucide="wrench" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-sm text-slate-900 mb-1">Oficio o Profesión</h4>
+                        <p class="text-xs text-slate-600">Contar con conocimientos prácticos fuera de lo ministerial para facilitar la inserción social efectiva.</p>
+                    </div>
+                    <!-- Item -->
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="w-9 h-9 rounded-lg bg-amber-100 text-acym-gold flex items-center justify-center mb-3">
+                            <i data-lucide="stethoscope" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-sm text-slate-900 mb-1">Salud Compatible</h4>
+                        <p class="text-xs text-slate-600">Certificado médico que acredite compatibilidad física del candidato y su familia con el clima/medio de destino.</p>
+                    </div>
+                    <!-- Item -->
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="w-9 h-9 rounded-lg bg-amber-100 text-acym-gold flex items-center justify-center mb-3">
+                            <i data-lucide="book-check" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-sm text-slate-900 mb-1">Sana Doctrina ACyM</h4>
+                        <p class="text-xs text-slate-600">Pleno acuerdo con la Declaración de Fe y postulados aliancistas. Cualquier discrepancia posterior obliga a informar y renunciar.</p>
+                    </div>
+                    <!-- Item -->
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="w-9 h-9 rounded-lg bg-amber-100 text-acym-gold flex items-center justify-center mb-3">
+                            <i data-lucide="user-plus" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-sm text-slate-900 mb-1">Carácter y Mentoreo</h4>
+                        <p class="text-xs text-slate-600">Madurez comprobada, sujeción a autoridades, capacidad de formar discípulos y haber trabajado fortalezas/debilidades del informe del Seminario.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel 2: Iglesia Enviadora -->
+            <div id="panel-iglesia" class="req-panel hidden bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="flex gap-4 p-4 rounded-2xl bg-slate-50">
+                        <div class="w-10 h-10 rounded-xl bg-acym-blue text-white flex items-center justify-center shrink-0 font-bold">1</div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1">Gestión y Comunicación Distrital</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Facilitar la postulación al DNM respaldando al candidato y mantener informado al Comité de Distrito desde el interés inicial hasta la ejecución.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 p-4 rounded-2xl bg-slate-50">
+                        <div class="w-10 h-10 rounded-xl bg-acym-blue text-white flex items-center justify-center shrink-0 font-bold">2</div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1">Equipo de Seguimiento Permanente</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Designar <strong>dos o más personas</strong> encargadas del monitoreo continuo del proyecto y del estado del misionero en el campo.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 p-4 rounded-2xl bg-slate-50">
+                        <div class="w-10 h-10 rounded-xl bg-acym-blue text-white flex items-center justify-center shrink-0 font-bold">3</div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1">Pauta de Cuidado y Evaluación Previa</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">El Pastor y Consejo Ministerial deben diseñar antes de la salida una pauta de resguardo integral (visitas, recesos, readaptación) y el instrumento con el cual será evaluado.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 p-4 rounded-2xl bg-slate-50">
+                        <div class="w-10 h-10 rounded-xl bg-acym-blue text-white flex items-center justify-center shrink-0 font-bold">4</div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1">Autorización de Viajes y Modificaciones</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Respaldar solicitudes de cambio de ciudad/objetivos. Si el misionero sale del país de misión por más de 6 meses, requiere autorización escrita conjunta con el DNM.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel 3: Estructura del Proyecto -->
+            <div id="panel-proyecto" class="req-panel hidden bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <div class="flex flex-col md:flex-row gap-8 items-start">
+                    <div class="md:w-1/3 bg-blue-50 rounded-2xl p-5 border border-blue-100">
+                        <h4 class="font-display font-bold text-acym-blue text-base mb-2 flex items-center gap-2">
+                            <i data-lucide="file-text" class="w-5 h-5"></i>
+                            Formato Oficial
+                        </h4>
+                        <p class="text-xs text-slate-700 leading-relaxed mb-3">
+                            Se recomienda enviar en Word y <strong>PDF</strong> (siendo el PDF el documento oficial de evaluación). La omisión de información imprescindible deja el proyecto <em>"fuera de bases"</em>.
+                        </p>
+                        <div class="text-xs font-semibold text-acym-blue bg-white p-3 rounded-xl border border-blue-100">
+                            💡 Promoción en Chile: El misionero aprobado puede solicitar hasta 12 meses en Chile para movilización y levantamiento de apoyo.
+                        </div>
+                    </div>
+
+                    <div class="md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="p-3 rounded-xl border border-slate-200 flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold shrink-0">1</span>
+                            <span><strong>Identificación:</strong> Título, 3 palabras clave, equipo, disciplinas y país/región.</span>
+                        </div>
+                        <div class="p-3 rounded-xl border border-slate-200 flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold shrink-0">2</span>
+                            <span><strong>Resumen Ejecutivo:</strong> Máximo 1 página (500 palabras aprox.).</span>
+                        </div>
+                        <div class="p-3 rounded-xl border border-slate-200 flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold shrink-0">3</span>
+                            <span><strong>Formulación (Máx. 10 págs.):</strong> Objetivos, justificación, metodología, etapas y cronograma.</span>
+                        </div>
+                        <div class="p-3 rounded-xl border border-slate-200 flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold shrink-0">4</span>
+                            <span><strong>Antecedentes Zona:</strong> Trabajos previos o actuales de otras iglesias/agencias en el lugar.</span>
+                        </div>
+                        <div class="p-3 rounded-xl border border-slate-200 flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold shrink-0">5</span>
+                            <span><strong>Pronunciamiento Iglesia:</strong> Máx. 1 página de respaldo del Pastor y Consejo Ministerial.</span>
+                        </div>
+                        <div class="p-3 rounded-xl border border-slate-200 flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold shrink-0">6</span>
+                            <span><strong>Presupuesto y Responsables:</strong> Montos anuales (CLP/USD), política misionera local y RUT/datos de responsables.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- SECCIÓN 4: CICLO DE VIDA Y EVALUACIÓN DEL PROYECTO                  -->
+        <!-- =================================================================== -->
+        <section id="ciclo" class="scroll-mt-20">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="w-10 h-10 rounded-xl bg-acym-blue text-white font-display font-extrabold flex items-center justify-center text-lg shadow-sm">04</span>
+                <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Ciclo de Vida y Sistema de Evaluación</h2>
+                    <p class="text-sm text-slate-500">Flujo administrativo, seguimiento integral y reinserción del misionero</p>
+                </div>
+            </div>
+
+            <!-- Línea de tiempo de 5 pasos -->
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-10">
+                <!-- Paso 1 -->
+                <div class="relative step-connector bg-white p-5 rounded-2xl border border-slate-200 shadow-sm z-10">
+                    <div class="text-xs font-extrabold text-acym-blue uppercase tracking-wider mb-1">Fase 01</div>
+                    <h4 class="font-bold text-slate-900 text-sm mb-2">Evaluación Previa</h4>
+                    <p class="text-xs text-slate-600">El DNM revisa bases (puede usar evaluadores externos) y presenta a la <strong>Junta Ejecutiva (JE)</strong> para aprobación o rechazo formal.</p>
+                </div>
+                <!-- Paso 2 -->
+                <div class="relative step-connector bg-white p-5 rounded-2xl border border-slate-200 shadow-sm z-10">
+                    <div class="text-xs font-extrabold text-acym-blue uppercase tracking-wider mb-1">Fase 02</div>
+                    <h4 class="font-bold text-slate-900 text-sm mb-2">Firma de Convenio</h4>
+                    <p class="text-xs text-slate-600">Suscripción presencial (sin poder) entre DNM, JE, Misionero e Iglesia(s). Se adhieren al <em>Manual de Envío Misionero</em>.</p>
+                </div>
+                <!-- Paso 3 -->
+                <div class="relative step-connector bg-white p-5 rounded-2xl border border-slate-200 shadow-sm z-10">
+                    <div class="text-xs font-extrabold text-acym-gold uppercase tracking-wider mb-1">Fase 03</div>
+                    <h4 class="font-bold text-slate-900 text-sm mb-2">Evaluación Ejecución</h4>
+                    <p class="text-xs text-slate-600">Análisis periódico: Rol ministerial, cronograma vs. realidad, resultados y presentación de <strong>Análisis FODA</strong>.</p>
+                </div>
+                <!-- Paso 4 -->
+                <div class="relative step-connector bg-white p-5 rounded-2xl border border-slate-200 shadow-sm z-10">
+                    <div class="text-xs font-extrabold text-acym-blue uppercase tracking-wider mb-1">Fase 04</div>
+                    <h4 class="font-bold text-slate-900 text-sm mb-2">Evaluación Resultado</h4>
+                    <p class="text-xs text-slate-600">Visita en terreno del DNM/Iglesia, informe del equipo local en destino y aprobación de informe final y rendiciones.</p>
+                </div>
+                <!-- Paso 5 -->
+                <div class="bg-slate-900 text-white p-5 rounded-2xl shadow-sm z-10">
+                    <div class="text-xs font-extrabold text-amber-400 uppercase tracking-wider mb-1">Fase 05 · Anexo 5</div>
+                    <h4 class="font-bold text-sm mb-2">Retorno y Cuidado</h4>
+                    <p class="text-xs text-blue-100">Entrevista con DNM, chequeo médico general, vacaciones de readaptación, gira de visitas a iglesias y descanso final.</p>
+                </div>
+            </div>
+
+            <!-- Detalle de Evaluación (Anexo 3 y Punto 3.2) -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <h3 class="font-display font-bold text-lg text-slate-900 mb-4">Dimensiones Evaluadas en Campo (Punto 3.2 y Anexo 3)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="border-l-4 border-blue-600 pl-4 py-1">
+                        <h4 class="font-bold text-sm text-slate-900 mb-1">A. Rol Ministerial y Personal</h4>
+                        <p class="text-xs text-slate-600">Servicio, liderazgo, carácter, trabajo en equipo, manejo de crisis, proactividad, salud física/emocional, doctrina, administración y ética.</p>
+                    </div>
+                    <div class="border-l-4 border-amber-500 pl-4 py-1">
+                        <h4 class="font-bold text-sm text-slate-900 mb-1">B. Cronograma y Presupuesto</h4>
+                        <p class="text-xs text-slate-600">Comparación entre actividades propuestas vs. ejecutadas (inserción, idioma, ministerios), optimización de recursos e indicadores de logro.</p>
+                    </div>
+                    <div class="border-l-4 border-emerald-600 pl-4 py-1">
+                        <h4 class="font-bold text-sm text-slate-900 mb-1">C. Mejora Continua y FODA</h4>
+                        <p class="text-xs text-slate-600">El misionero presenta un análisis FODA para ajustar estrategias. Las observaciones incluyen sugerencias de apoyo y actualización ministerial.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- SECCIÓN 5: GESTIÓN FINANCIERA, AUDITORÍA Y TÉRMINO                  -->
+        <!-- =================================================================== -->
+        <section id="finanzas" class="scroll-mt-20">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="w-10 h-10 rounded-xl bg-acym-blue text-white font-display font-extrabold flex items-center justify-center text-lg shadow-sm">05</span>
+                <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Administración Financiera, Rendición y Cierre</h2>
+                    <p class="text-sm text-slate-500">Transparencia en el uso de la Promesa de Fe, reglas de gasto y causales de término</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Columna Izquierda: Ítems Presupuestarios y Reglas -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-4 flex items-center gap-2">
+                            <i data-lucide="banknote" class="w-5 h-5 text-emerald-600"></i>
+                            Ítems de Asignación de Recursos (Punto 4.3)
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="font-bold text-slate-900 block mb-1">1. Asignación Ministerial</span>
+                                <span class="text-slate-600">Transferencia mensual vía bancaria según presupuesto anual en CLP (considerando tipo de cambio).</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="font-bold text-slate-900 block mb-1">2. Viajes y Operación</span>
+                                <span class="text-slate-600">Transferidos en parcialidades o totalidad anual según disponibilidad del DNM.</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="font-bold text-slate-900 block mb-1">3. Beneficio de Salud y Previsión</span>
+                                <span class="text-slate-600">Cobertura según país y convenio, velando por el pago de previsión y salud en Chile.</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="font-bold text-slate-900 block mb-1">4. Instalación y Gestión</span>
+                                <span class="text-slate-600">Saldos no utilizados de instalación deben ser reintegrados al DNM.</span>
+                            </div>
+                            <div class="sm:col-span-2 p-3.5 rounded-xl bg-blue-50/60 border border-blue-100">
+                                <span class="font-bold text-acym-blue block mb-1">5. Fondo de Emergencia por Fallecimiento Familiar Directo</span>
+                                <span class="text-slate-700">Ahorro conjunto (proyecto + iglesia) del 50% de un pasaje para fallecimiento de padres, hermanos o hijos. El DNM puede prestar el 50% restante en cuotas pactadas.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reglas de Rendición y Prohibiciones -->
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-4 flex items-center gap-2">
+                            <i data-lucide="file-check-2" class="w-5 h-5 text-acym-blue"></i>
+                            Obligaciones Contables y Auditoría (Punto 5.1)
+                        </h3>
+                        <div class="space-y-3 text-xs text-slate-700">
+                            <div class="flex items-start gap-3 p-3 rounded-xl bg-amber-50 border border-amber-200/70">
+                                <i data-lucide="calendar" class="w-5 h-5 text-acym-gold shrink-0"></i>
+                                <div>
+                                    <strong class="text-slate-900">Fecha Límite de Declaración: 31 de Noviembre</strong>
+                                    <p class="mt-0.5">Al cierre de cada año de ejecución se deben declarar los gastos y enviar los <strong>documentos originales</strong> a la tesorería del DNM. La asignación del año siguiente depende de esta aprobación.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50">
+                                <i data-lucide="archive" class="w-5 h-5 text-acym-blue shrink-0"></i>
+                                <div>
+                                    <strong class="text-slate-900">Custodia por 3 Años y Muestra de Auditoría</strong>
+                                    <p class="mt-0.5">El misionero debe custodiar los respaldos íntegros hasta <strong>3 años después</strong> del término oficial del proyecto para eventuales revisiones o muestras de auditoría.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 p-3 rounded-xl bg-red-50 border border-red-200/70">
+                                <i data-lucide="ban" class="w-5 h-5 text-red-600 shrink-0"></i>
+                                <div>
+                                    <strong class="text-red-900">Prohibiciones Estrictas (5.1.3)</strong>
+                                    <p class="mt-0.5 text-red-800">Prohibido invertir fondos del proyecto en instrumentos financieros (fondos mutuos, acciones, depósitos a plazo, bonos) y prohibido pagar indemnizaciones laborales (aviso previo, vacaciones, años de servicio) con cargo al proyecto.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Cierre y Término Anticipado -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- Cierre Regular -->
+                    <div class="bg-emerald-950 text-white rounded-3xl p-6 shadow-md">
+                        <div class="flex items-center gap-2.5 mb-3">
+                            <i data-lucide="check-circle-2" class="w-6 h-6 text-emerald-400"></i>
+                            <h3 class="font-display font-bold text-lg">Término Regular del Proyecto</h3>
+                        </div>
+                        <p class="text-xs text-emerald-100 leading-relaxed mb-4">
+                            Un proyecto concluye formalmente cuando se cumplen tres condiciones simultáneas:
+                        </p>
+                        <ul class="space-y-2.5 text-xs text-emerald-50">
+                            <li class="flex items-start gap-2 bg-white/10 p-2.5 rounded-xl">
+                                <span class="font-bold text-emerald-400">01.</span>
+                                <span>Aprobación del <strong>Informe Final</strong> de resultados por Iglesia(s), DNM y Junta Ejecutiva.</span>
+                            </li>
+                            <li class="flex items-start gap-2 bg-white/10 p-2.5 rounded-xl">
+                                <span class="font-bold text-emerald-400">02.</span>
+                                <span>Recepción de informes de seguimiento de la Iglesia enviadora y de la organización asociada en terreno.</span>
+                            </li>
+                            <li class="flex items-start gap-2 bg-white/10 p-2.5 rounded-xl">
+                                <span class="font-bold text-emerald-400">03.</span>
+                                <span>Rendición aprobada del 100% de recursos en Tesorería DNM (o reintegro total de saldos no gastados/no aprobados).</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Causales de Término Anticipado -->
+                    <div class="bg-white rounded-3xl p-6 border border-red-200 shadow-sm">
+                        <div class="flex items-center gap-2.5 mb-3">
+                            <i data-lucide="alert-triangle" class="w-6 h-6 text-red-600"></i>
+                            <h3 class="font-display font-bold text-lg text-slate-900">Causales de Término Anticipado (6.3)</h3>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-4">
+                            Excepcionalmente, tras escuchar al misionero y a la iglesia responsable, el proyecto puede finalizar antes por:
+                        </p>
+                        <ul class="space-y-2 text-xs text-slate-700">
+                            <li class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-red-500 mt-1.5 shrink-0"></span>
+                                <span>No ejecución, ejecución parcial o retraso injustificado.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-red-500 mt-1.5 shrink-0"></span>
+                                <span>Desacato reiterado a sugerencias de mejora tras evaluaciones no favorables.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-red-500 mt-1.5 shrink-0"></span>
+                                <span>Desviación de la finalidad para la cual fue financiado o mal uso de recursos.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-red-500 mt-1.5 shrink-0"></span>
+                                <span>Faltas graves éticas, morales o falsedad en la información (1.11).</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-red-500 mt-1.5 shrink-0"></span>
+                                <span>Dificultades generadas por la iglesia responsable o solicitud mutua de las partes.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER DE LA INFOGRAFÍA -->
+    <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-acym-blue flex items-center justify-center text-white font-bold">
+                    ACyM
+                </div>
+                <div>
+                    <p class="text-white font-semibold">Departamento Nacional de Misiones · Iglesia Alianza Cristiana y Misionera de Chile</p>
+                    <p>Síntesis basada en el documento oficial "Políticas Misioneras: Fundamentos para la Presentación de Proyectos Misioneros" (2016).</p>
+                </div>
+            </div>
+            <div class="text-slate-500">
+                "Y toda lengua confiese que Jesucristo es el Señor" · Fil. 2:11
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS DE INTERACTIVIDAD -->
+    <script>
+        // Inicializar iconos Lucide
+        lucide.createIcons();
+
+        // Función para alternar las pestañas de Requisitos (Sección 3)
+        function switchReqTab(tabName) {
+            // Ocultar todos los paneles
+            document.querySelectorAll('.req-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            // Resetear estilos de botones
+            document.querySelectorAll('.req-tab').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-acym-blue', 'shadow-sm');
+                btn.classList.add('text-slate-600');
+            });
+
+            // Mostrar panel seleccionado
+            document.getElementById('panel-' + tabName).classList.remove('hidden');
+            
+            // Activar botón seleccionado
+            const activeBtn = document.getElementById('tab-' + tabName);
+            activeBtn.classList.remove('text-slate-600');
+            activeBtn.classList.add('bg-white', 'text-acym-blue', 'shadow-sm');
+        }
+    </script>
+</body>
+</html>
